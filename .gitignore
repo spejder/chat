@@ -14,3 +14,4 @@
 
 # GoReleaser output
 /dist/
+/coverage.txt
