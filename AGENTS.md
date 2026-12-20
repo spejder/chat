@@ -820,6 +820,18 @@ generated templ code, the format or the modernizers produce a change. Run
 The jobs cache `./bin` under a key that holds the hash of `Taskfile.yml`, so a
 version change in that file downloads the tools again.
 
+Three more workflows run on pull requests:
+
+- `lint.yml` runs actionlint, hadolint, markdownlint, shellcheck and yamllint
+  in strict mode. Every YAML file starts with `---`, and every fenced code
+  block in Markdown names its language.
+- `security.yml` runs gosec and govulncheck and uploads the results to code
+  scanning. It also runs on push to main and once a week.
+- `dependency-review.yml` refuses a new dependency with a known vulnerability
+  or a license outside the allowed list.
+
+Dependabot opens a pull request each month for Go modules and GitHub Actions.
+
 ## Development container
 
 `.devcontainer/devcontainer.json` names two compose files: `compose.yaml` in
