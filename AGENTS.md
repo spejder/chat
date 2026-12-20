@@ -820,6 +820,9 @@ generated templ code, the format or the modernizers produce a change. Run
 The jobs cache `./bin` under a key that holds the hash of `Taskfile.yml`, so a
 version change in that file downloads the tools again.
 
+The build job uploads the coverage of `task test:race` to Codecov. It signs
+in with OIDC, so the repository needs no Codecov token.
+
 Three more workflows run on pull requests:
 
 - `lint.yml` runs actionlint, hadolint, markdownlint, shellcheck and yamllint

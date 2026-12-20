@@ -154,7 +154,7 @@ tasks:
     cmds:
       # The race detector needs cgo. The variable sits in the command,
       # because a value in the environment of the shell beats the env block.
-      - CGO_ENABLED=1 go test -race ./...
+      - CGO_ENABLED=1 go test -race -covermode=atomic -coverprofile=coverage.txt ./...
 
   fmt:
     desc: Format the code
