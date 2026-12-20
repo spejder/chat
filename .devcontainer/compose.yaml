@@ -1,5 +1,6 @@
 # The development container next to the services of the application. The file
 # compose.yaml in the repository root brings the database.
+---
 services:
   app:
     image: mcr.microsoft.com/devcontainers/go:1.27-bookworm

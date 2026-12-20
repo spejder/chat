@@ -6,7 +6,7 @@ something that the next agent needs.
 
 ## Always do this before you commit Go code
 
-```
+```bash
 task fix    # go fix ./..., the modernizers of Go 1.27
 task lint   # golangci-lint run
 task fmt    # templ fmt, then golangci-lint fmt
@@ -490,9 +490,9 @@ browser, also when no tab of the site is open.
   permission without a subscription means that the person turned the switch
   off, also a no. "Ikke nu" (not now) rests the card for 30 days. After the
   second "Ikke nu" it never comes back on that device. The count lives in
-  `localStorage` under `chat:nudge`. A no to the install question of the browser and a closed
-  permission question count as "Ikke nu". The switch in the person menu
-  stays the way back.
+  `localStorage` under `chat:nudge`. A no to the install question of the
+  browser and a closed permission question count as "Ikke nu". The switch in
+  the person menu stays the way back.
 - No browser says from a tab that the site is installed, except through the
   missing `beforeinstallprompt`. Safari says nothing, so the home step
   reads "Åbn Chat fra din hjemmeskærm", which is right for a person who
@@ -531,8 +531,9 @@ browser, also when no tab of the site is open.
 - In the night of `internal/quiet` the payload carries `quiet` for a
   person with quiet nights, and the worker shows the notification with
   `silent: true`, without sound or vibration. `ListSubscriptionsForUsers`
-  brings the wish of each person with the subscription. The specification refuses `silent` together with `renotify`,
-  so a quiet notification never renotifies. Safari ignores `silent`, and
+  brings the wish of each person with the subscription. The specification
+  refuses `silent` together with `renotify`, so a quiet notification never
+  renotifies. Safari ignores `silent`, and
   the phone then follows its own Do Not Disturb.
 - The body starts with the first name of the writer, like the SMS, because
   a lock screen has little room.

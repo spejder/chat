@@ -9,18 +9,18 @@ button sends a request, and the server answers with an HTML fragment.
 
 ## Technology
 
-| Part            | Choice       | Version |
-| --------------- | ------------ | ------- |
-| Language        | Go           | 1.27    |
-| Templates       | templ        | 0.3     |
-| Components      | shadcn-templ | 2.0     |
-| Styling         | Tailwind CSS | 4.3.3   |
-| Browser updates | htmx         | 4.0.0   |
-| Linting         | golangci-lint | 2.16.0 |
+| Part            | Choice        | Version |
+| --------------- | ------------- | ------- |
+| Language        | Go            | 1.27    |
+| Templates       | templ         | 0.3     |
+| Components      | shadcn-templ  | 2.0     |
+| Styling         | Tailwind CSS  | 4.3.3   |
+| Browser updates | htmx          | 4.0.0   |
+| Linting         | golangci-lint | 2.16.0  |
 | Markup check    | html-validate | 10      |
-| Database        | PostgreSQL   | 18      |
-| Queries         | sqlc and pgx | 1.31.1  |
-| Migrations      | goose        | 3       |
+| Database        | PostgreSQL    | 18      |
+| Queries         | sqlc and pgx  | 1.31.1  |
+| Migrations      | goose         | 3       |
 
 The file `assets/js/htmx.min.js` is htmx 4.0.0. The name carries no version, so
 read the version here. htmx 4 is not the default version on npm, so every
@@ -33,7 +33,7 @@ with no other files next to it.
 
 Install Go 1.27 or later. Then install the two command line tools:
 
-```
+```bash
 go install github.com/go-task/task/v3/cmd/task@latest
 go install github.com/axadrn/shadcn-templ/v2/cmd/shadcn-templ@latest
 ```
@@ -48,7 +48,7 @@ The templ and golangci-lint commands are Go tools of this module, so
 The repository holds a devcontainer. Open the folder in an editor that supports
 devcontainers, or start it from the command line:
 
-```
+```bash
 devcontainer up --workspace-folder .
 ```
 
@@ -62,14 +62,14 @@ With the devcontainer you can skip the next section.
 
 Start the database and write the development users:
 
-```
+```bash
 task db:up
 task seed
 ```
 
 Start the server and the file watchers:
 
-```
+```bash
 task dev
 ```
 
@@ -78,13 +78,13 @@ change.
 
 Build the binary:
 
-```
+```bash
 task build
 ```
 
 Check the code before you commit:
 
-```
+```bash
 task fix
 task lint
 task fmt
@@ -130,7 +130,7 @@ from somebody else appears without a reload.
 
 ## The container image
 
-```
+```bash
 task image
 ```
 
@@ -142,7 +142,7 @@ The image starts from scratch and carries one file, the binary, which holds
 every static file and the root certificates. Give it `DATABASE_URL` and
 `ORIGIN`:
 
-```
+```bash
 docker run --rm -p 8080:8080 \
   -e DATABASE_URL=postgres://chat:chat@postgres:5432/chat?sslmode=disable \
   -e ORIGIN=https://chat.example.com \
@@ -157,7 +157,7 @@ you call, so a green build on your machine means a green build there.
 
 ## Add a component
 
-```
+```bash
 shadcn-templ add <name>
 task generate
 go mod tidy
