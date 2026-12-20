@@ -353,9 +353,9 @@ must be short because it travels in an SMS. The list and the dialog keep
   message, the unread count and the read mark. A state that the list shows
   but the version leaves out never reaches an open page.
 - A conversation comes in pages of `chat.MessagePage`. The newest page lives
-  in `#message-list`, which every refresh replaces. Everything the reader asked to
-  see lives above it in `#older`, which nothing else touches. That is why the
-  two boxes are separate.
+  in `#message-list`, which every refresh replaces. Everything the reader
+  asked to see lives above it in `#older`, which nothing else touches. That
+  is why the two boxes are separate.
 - An older block renders with `Panel.History`, so it carries neither the line
   for the unread messages nor the read mark. Both belong to the newest page.
 - An unsent message lives in the browser under `chat:draft:<conversation>`,
@@ -546,9 +546,9 @@ browser, also when no tab of the site is open.
 ## SMS reminders
 
 A person who misses a message and has no push notifications receives an
-SMS. It names the writers and the subject, and carries a link. The link signs the
-person in and opens the conversation. `internal/remind` holds the rules and the sweep,
-`internal/postgres/remind.go` the claim, and `withLink` in
+SMS. It names the writers and the subject, and carries a link. The link signs
+the person in and opens the conversation. `internal/remind` holds the rules
+and the sweep, `internal/postgres/remind.go` the claim, and `withLink` in
 `internal/server/auth.go` reads the token.
 
 - A sweep runs every minute (`remind.Every`). `ClaimReminders` in
