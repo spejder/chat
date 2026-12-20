@@ -16,7 +16,7 @@ button sends a request, and the server answers with an HTML fragment.
 | Components      | shadcn-templ | 2.0     |
 | Styling         | Tailwind CSS | 4.3.3   |
 | Browser updates | htmx         | 4.0.0   |
-| Linting         | golangci-lint | 2.13.2 |
+| Linting         | golangci-lint | 2.16.0 |
 | Markup check    | html-validate | 10      |
 | Database        | PostgreSQL   | 18      |
 | Queries         | sqlc and pgx | 1.31.1  |
@@ -38,8 +38,9 @@ go install github.com/go-task/task/v3/cmd/task@latest
 go install github.com/axadrn/shadcn-templ/v2/cmd/shadcn-templ@latest
 ```
 
-The templ command is a Go tool of this module, so `go tool templ` always uses
-the version in `go.mod`. The Tailwind command is downloaded to `./bin` by the
+The templ and golangci-lint commands are Go tools of this module, so
+`go tool templ` and `go tool golangci-lint` always use the version in
+`go.mod`. The Tailwind command is downloaded to `./bin` by the
 `tools` task, and git ignores that directory.
 
 ## Development container
