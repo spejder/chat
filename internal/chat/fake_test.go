@@ -113,7 +113,10 @@ func (f *fakeStore) Messages(_ context.Context, conversationID uuid.UUID, limit 
 }
 
 func (f *fakeStore) MessagesBefore(_ context.Context, conversationID, before uuid.UUID, limit int) ([]Message, error) {
-	all := f.messages[conversationID]
+	all, ok := f.messages[conversationID]
+	if !ok {
+		return nil, nil
+	}
 
 	cut := len(all)
 

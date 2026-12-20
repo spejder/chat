@@ -213,3 +213,16 @@ jobs:
           urls: http://localhost:8080/
           configPath: .github/lighthouserc.json
           uploadArtifacts: true
+
+  nilaway:
+    name: Nilaway
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Run Nilaway
+        run: go tool nilaway ./...

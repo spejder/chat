@@ -186,14 +186,22 @@ func (s *Service) send(ctx context.Context, missed []Due) {
 // byPerson cuts the claimed rows into one group per person. The store
 // returns the rows of one person together.
 func byPerson(due []Due) [][]Due {
-	var out [][]Due
+	var (
+		out    [][]Due
+		person []Due
+	)
 
 	for i, row := range due {
-		if i == 0 || row.UserID != due[i-1].UserID {
-			out = append(out, nil)
+		if i > 0 && row.UserID != due[i-1].UserID {
+			out = append(out, person)
+			person = nil
 		}
 
-		out[len(out)-1] = append(out[len(out)-1], row)
+		person = append(person, row)
+	}
+
+	if len(person) > 0 {
+		out = append(out, person)
 	}
 
 	return out

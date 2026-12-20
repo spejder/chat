@@ -71,6 +71,10 @@ func TestAMessageRingsTheStream(t *testing.T) {
 		t.Fatalf("open the stream: %v", err)
 	}
 
+	if response == nil {
+		t.Fatal("open the stream: no response")
+	}
+
 	defer func() { _ = response.Body.Close() }()
 
 	if got := response.Header.Get("Content-Type"); got != "text/event-stream" {
@@ -175,6 +179,10 @@ func TestTypingRingsTheOthers(t *testing.T) {
 	response, err := server.Client().Do(request)
 	if err != nil {
 		t.Fatalf("open the stream: %v", err)
+	}
+
+	if response == nil {
+		t.Fatal("open the stream: no response")
 	}
 
 	defer func() { _ = response.Body.Close() }()

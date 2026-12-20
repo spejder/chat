@@ -204,14 +204,22 @@ func dateLabel(at time.Time) string {
 
 // days cuts the rows into days. A row with a date line starts a new day.
 func days(rows []bubble) [][]bubble {
-	var out [][]bubble
+	var (
+		out [][]bubble
+		day []bubble
+	)
 
 	for _, row := range rows {
-		if row.DateLabel != "" || len(out) == 0 {
-			out = append(out, nil)
+		if row.DateLabel != "" && len(day) > 0 {
+			out = append(out, day)
+			day = nil
 		}
 
-		out[len(out)-1] = append(out[len(out)-1], row)
+		day = append(day, row)
+	}
+
+	if len(day) > 0 {
+		out = append(out, day)
 	}
 
 	return out

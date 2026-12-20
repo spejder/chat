@@ -300,6 +300,12 @@ func (s *Service) send(ctx context.Context, target Target, data []byte, topic st
 		return
 	}
 
+	if response == nil {
+		slog.Error("the push service gave no response", "host", host(target))
+
+		return
+	}
+
 	defer func() { _ = response.Body.Close() }()
 
 	// The answer carries no content that matters, but reading it lets the

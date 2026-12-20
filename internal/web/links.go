@@ -76,8 +76,11 @@ func trimLink(address string) string {
 // a host.
 func isWebAddress(address string) bool {
 	parsed, err := url.Parse(address)
+	if err != nil {
+		return false
+	}
 
-	return err == nil && (parsed.Scheme == "http" || parsed.Scheme == "https") && parsed.Host != ""
+	return (parsed.Scheme == "http" || parsed.Scheme == "https") && parsed.Host != ""
 }
 
 // messageText writes a message with its web addresses as links. It writes

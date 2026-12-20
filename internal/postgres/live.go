@@ -129,6 +129,10 @@ func listenOnce(ctx context.Context, pool *pgxpool.Pool, deliverer Deliverer) er
 			return fmt.Errorf("wait for a change: %w", err)
 		}
 
+		if notification == nil {
+			continue
+		}
+
 		var received change
 		if err := json.Unmarshal([]byte(notification.Payload), &received); err != nil {
 			slog.Error("could not read a change", "error", err)
