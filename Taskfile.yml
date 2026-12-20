@@ -3,8 +3,6 @@ version: "3"
 vars:
   TAILWIND_VERSION: 4.3.3
   TAILWIND: ./bin/tailwindcss
-  GOLANGCI_VERSION: 2.13.2
-  GOLANGCI: ./bin/golangci-lint
   HTML_VALIDATE_VERSION: 10
   SQLC_VERSION: 1.31.1
   SQLC: ./bin/sqlc
@@ -22,7 +20,7 @@ tasks:
 
   tools:
     desc: Download every pinned tool binary into ./bin
-    deps: [tools:tailwind, tools:golangci, tools:sqlc]
+    deps: [tools:tailwind, tools:sqlc]
 
   tools:tailwind:
     desc: Download the Tailwind binary into ./bin
@@ -61,27 +59,6 @@ tasks:
           "https://github.com/sqlc-dev/sqlc/releases/download/v{{.SQLC_VERSION}}/sqlc_{{.SQLC_VERSION}}_${platform}.tar.gz" \
           | tar -xzf - -C bin sqlc
       - chmod +x {{.SQLC}}
-
-  tools:golangci:
-    desc: Download the golangci-lint binary into ./bin
-    status:
-      - test -x {{.GOLANGCI}}
-      - "{{.GOLANGCI}} --version | grep -q ' {{.GOLANGCI_VERSION}} '"
-    cmds:
-      - mkdir -p bin
-      - |
-        case "$(uname -s)-$(uname -m)" in
-          Linux-x86_64) platform=linux-amd64 ;;
-          Linux-aarch64) platform=linux-arm64 ;;
-          Darwin-x86_64) platform=darwin-amd64 ;;
-          Darwin-arm64) platform=darwin-arm64 ;;
-          *) echo "No golangci-lint binary for $(uname -s) $(uname -m)." >&2; exit 1 ;;
-        esac
-        name="golangci-lint-{{.GOLANGCI_VERSION}}-${platform}"
-        curl -fsSL \
-          "https://github.com/golangci/golangci-lint/releases/download/v{{.GOLANGCI_VERSION}}/${name}.tar.gz" \
-          | tar -xzf - -C bin --strip-components=1 "${name}/golangci-lint"
-      - chmod +x {{.GOLANGCI}}
 
   db:up:
     desc: Start Postgres in the background
@@ -180,10 +157,9 @@ tasks:
 
   fmt:
     desc: Format the code
-    deps: [tools:golangci]
     cmds:
       - go tool templ fmt .
-      - "{{.GOLANGCI}} fmt"
+      - go tool golangci-lint fmt
 
   html:
     desc: Check the rendered markup with an HTML validator
@@ -202,7 +178,7 @@ tasks:
 
   lint:
     desc: Run the static checks
-    deps: [tools:golangci, generate]
+    deps: [generate]
     cmds:
       # golangci-lint runs govet, so a separate go vet adds nothing.
-      - "{{.GOLANGCI}} run"
+      - go tool golangci-lint run

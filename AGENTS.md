@@ -20,12 +20,14 @@ shadcn-templ copies into the project.
 
 ## Tools
 
-- templ is a tool of this module. Call `go tool templ generate`, never a global
-  `templ`. The version lives in `go.mod`.
-- Tailwind, golangci-lint and sqlc are binaries in `./bin`. The `tools` task
-  downloads them. Git ignores `./bin`. Both versions are pinned in
-  `Taskfile.yml`. Do not call a golangci-lint from the PATH, because its
-  version can differ from the pinned one.
+- templ and golangci-lint are tools of this module. Call `go tool templ` and
+  `go tool golangci-lint`, never a global `templ` or a golangci-lint from the
+  PATH. The versions live in `go.mod`. Update golangci-lint with
+  `go get -tool github.com/golangci/golangci-lint/v2/cmd/golangci-lint@<version>`.
+  It is built with the Go of the module, so a new Go release never meets a
+  linter that cannot read its export data.
+- Tailwind and sqlc are binaries in `./bin`. The `tools` task downloads them.
+  Git ignores `./bin`. Both versions are pinned in `Taskfile.yml`.
 - `task` and `shadcn-templ` are installed with `go install`. See `README.md`.
 
 ## templ
