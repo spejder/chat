@@ -6,7 +6,7 @@ something that the next agent needs.
 
 ## Always do this before you commit Go code
 
-```
+```bash
 task fix    # go fix ./..., the modernizers of Go 1.27
 task lint   # golangci-lint run
 task fmt    # templ fmt, then golangci-lint fmt
@@ -353,9 +353,9 @@ must be short because it travels in an SMS. The list and the dialog keep
   message, the unread count and the read mark. A state that the list shows
   but the version leaves out never reaches an open page.
 - A conversation comes in pages of `chat.MessagePage`. The newest page lives
-  in `#message-list`, which every refresh replaces. Everything the reader asked to
-  see lives above it in `#older`, which nothing else touches. That is why the
-  two boxes are separate.
+  in `#message-list`, which every refresh replaces. Everything the reader
+  asked to see lives above it in `#older`, which nothing else touches. That
+  is why the two boxes are separate.
 - An older block renders with `Panel.History`, so it carries neither the line
   for the unread messages nor the read mark. Both belong to the newest page.
 - An unsent message lives in the browser under `chat:draft:<conversation>`,
@@ -490,9 +490,9 @@ browser, also when no tab of the site is open.
   permission without a subscription means that the person turned the switch
   off, also a no. "Ikke nu" (not now) rests the card for 30 days. After the
   second "Ikke nu" it never comes back on that device. The count lives in
-  `localStorage` under `chat:nudge`. A no to the install question of the browser and a closed
-  permission question count as "Ikke nu". The switch in the person menu
-  stays the way back.
+  `localStorage` under `chat:nudge`. A no to the install question of the
+  browser and a closed permission question count as "Ikke nu". The switch in
+  the person menu stays the way back.
 - No browser says from a tab that the site is installed, except through the
   missing `beforeinstallprompt`. Safari says nothing, so the home step
   reads "Åbn Chat fra din hjemmeskærm", which is right for a person who
@@ -531,8 +531,9 @@ browser, also when no tab of the site is open.
 - In the night of `internal/quiet` the payload carries `quiet` for a
   person with quiet nights, and the worker shows the notification with
   `silent: true`, without sound or vibration. `ListSubscriptionsForUsers`
-  brings the wish of each person with the subscription. The specification refuses `silent` together with `renotify`,
-  so a quiet notification never renotifies. Safari ignores `silent`, and
+  brings the wish of each person with the subscription. The specification
+  refuses `silent` together with `renotify`, so a quiet notification never
+  renotifies. Safari ignores `silent`, and
   the phone then follows its own Do Not Disturb.
 - The body starts with the first name of the writer, like the SMS, because
   a lock screen has little room.
@@ -545,9 +546,9 @@ browser, also when no tab of the site is open.
 ## SMS reminders
 
 A person who misses a message and has no push notifications receives an
-SMS. It names the writers and the subject, and carries a link. The link signs the
-person in and opens the conversation. `internal/remind` holds the rules and the sweep,
-`internal/postgres/remind.go` the claim, and `withLink` in
+SMS. It names the writers and the subject, and carries a link. The link signs
+the person in and opens the conversation. `internal/remind` holds the rules
+and the sweep, `internal/postgres/remind.go` the claim, and `withLink` in
 `internal/server/auth.go` reads the token.
 
 - A sweep runs every minute (`remind.Every`). `ClaimReminders` in
@@ -818,6 +819,18 @@ generated templ code, the format or the modernizers produce a change. Run
 
 The jobs cache `./bin` under a key that holds the hash of `Taskfile.yml`, so a
 version change in that file downloads the tools again.
+
+Three more workflows run on pull requests:
+
+- `lint.yml` runs actionlint, hadolint, markdownlint, shellcheck and yamllint
+  in strict mode. Every YAML file starts with `---`, and every fenced code
+  block in Markdown names its language.
+- `security.yml` runs gosec and govulncheck and uploads the results to code
+  scanning. It also runs on push to main and once a week.
+- `dependency-review.yml` refuses a new dependency with a known vulnerability
+  or a license outside the allowed list.
+
+Dependabot opens a pull request each month for Go modules and GitHub Actions.
 
 ## Development container
 
