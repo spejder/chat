@@ -32,7 +32,7 @@ func (h *pushHandlers) subscribe(w http.ResponseWriter, r *http.Request) {
 	person, _ := auth.UserFrom(r.Context())
 
 	err := h.service.Subscribe(r.Context(), person, auth.SessionFrom(r.Context()), subscription)
-	if errors.Is(err, push.ErrBadSubscription) {
+	if err != nil && errors.Is(err, push.ErrBadSubscription) {
 		http.Error(w, err.Error(), http.StatusUnprocessableEntity)
 
 		return

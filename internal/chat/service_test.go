@@ -154,6 +154,10 @@ func TestWriteAddsToTheEnd(t *testing.T) {
 		t.Fatalf("list: %v", err)
 	}
 
+	if len(summaries) == 0 {
+		t.Fatal("the list is empty, want the conversation")
+	}
+
 	if summaries[0].Unread != 0 {
 		t.Errorf("after the read there are %d unread, want 0", summaries[0].Unread)
 	}

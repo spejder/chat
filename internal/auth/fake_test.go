@@ -126,10 +126,10 @@ func (f *fakeStore) UpdateCredential(_ context.Context, id, data []byte) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 
-	for userID, list := range f.credentials {
+	for _, list := range f.credentials {
 		for i, credential := range list {
 			if string(credential.ID) == string(id) {
-				f.credentials[userID][i].Data = data
+				list[i].Data = data
 			}
 		}
 	}
