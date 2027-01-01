@@ -1,6 +1,6 @@
 module github.com/spejder/chat
 
-go 1.27.5
+go 1.28rc1
 
 tool (
 	github.com/a-h/templ/cmd/templ
